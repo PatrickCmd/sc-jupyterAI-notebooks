@@ -1,0 +1,46 @@
+{
+  "messages": [
+    {
+      "type": "msg",
+      "time": 1763433175.899204,
+      "sender": "bbadde8342f7464085496f469bd0134a",
+      "raw_time": false,
+      "body": "Create a code cell that uses OpenAI\u2019s gpt-4.1-mini model to write a fun cookie fortune message for the user. The program should first ask the user to input their name, then generate the message and print it out.\n\nTo call gpt-4.1-mini, use python-dotenv to load the secret OPENAI_API_KEY from .env. Then, use this prompt to call the model:\n\n\"\"\"Write a brief and humorous cookie fortune message for {name} (1 sentence).\"\"\"",
+      "id": "cf9bd0c9-ff39-4829-b7b9-a25944037439"
+    },
+    {
+      "raw_time": false,
+      "id": "b6da8ddb-481f-44d5-adde-cc427f38902a",
+      "time": 1763433175.9265947,
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "type": "msg",
+      "mentions": [],
+      "body": "Here\u2019s a complete Python code cell you can use in JupyterLab. It loads your OpenAI API key from a `.env` file, asks for the user's name, then calls `gpt-4.1-mini` to generate a fun cookie fortune message.\n\n```python\n# %% [code]\nimport os\nfrom dotenv import load_dotenv\nfrom openai import OpenAI\n\n# Load API key from .env file\nload_dotenv()\napi_key = os.getenv(\"OPENAI_API_KEY\")\n\n# Initialize OpenAI client\nclient = OpenAI(api_key=api_key)\n\n# Ask user for their name\nname = input(\"Enter your name: \")\n\n# Define the prompt\nprompt = f\"Write a brief and humorous cookie fortune message for {name} (1 sentence).\"\n\n# Call the GPT-4.1-mini model\nresponse = client.chat.completions.create(\n    model=\"gpt-4.1-mini\",\n    messages=[{\"role\": \"user\", \"content\": prompt}]\n)\n\n# Extract and print the generated fortune\nfortune = response.choices[0].message.content.strip()\nprint(f\"\\n\ud83e\udd60 Your fortune, {name}: {fortune}\")\n```\n\n**Instructions:**\n1. Make sure your `.env` file contains a valid OpenAI key, like this:  \n   ```\n   OPENAI_API_KEY=sk-your_api_key_here\n   ```\n2. Run the cell \u2014 it will prompt for your name and print your personalized cookie fortune!"
+    }
+  ],
+  "users": {
+    "jupyter-ai-personas::jupyter_ai::JupyternautPersona": {
+      "username": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "name": "Jupyternaut",
+      "initials": null,
+      "display_name": "Jupyternaut",
+      "avatar_url": "/api/ai/static/jupyternaut.svg",
+      "color": null,
+      "bot": true
+    },
+    "bbadde8342f7464085496f469bd0134a": {
+      "initials": "AA",
+      "avatar_url": null,
+      "name": "Anonymous Autonoe",
+      "color": "var(--jp-collaborator-color4)",
+      "username": "bbadde8342f7464085496f469bd0134a",
+      "bot": false,
+      "mention_name": "Anonymous-Autonoe",
+      "display_name": "Anonymous Autonoe"
+    }
+  },
+  "attachments": {},
+  "metadata": {
+    "id": "cf21f0f8-5688-435b-9d19-d3889d5bb768"
+  }
+}

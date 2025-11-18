@@ -1,0 +1,90 @@
+{
+  "messages": [
+    {
+      "body": "What does this code cell do? (starting with creating sentiment_category column)",
+      "raw_time": false,
+      "type": "msg",
+      "time": 1763433549.4829187,
+      "attachments": [
+        "b2eeebd7-aded-485f-bbcd-0ce0136da4eb"
+      ],
+      "sender": "bbadde8342f7464085496f469bd0134a",
+      "id": "99038ac1-a15a-42e4-b5af-f552fad444b1"
+    },
+    {
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "type": "msg",
+      "raw_time": false,
+      "mentions": [],
+      "id": "358a87bb-4453-4983-b19c-e2b1589428b8",
+      "body": "Let\u2019s go through the code step-by-step \ud83d\udc47  \n\n---\n\n### **1. Create sentiment categories**\n```python\ndf['sentiment_category'] = pd.cut(\n    df['rating'],\n    bins=[0, 2, 3, 5],\n    labels=['Negative', 'Neutral', 'Positive']\n)\n```\n- The `pd.cut()` function divides the numeric `rating` values into **categories (bins)**.\n- The bins mean:\n  - `0\u20132`: **Negative**\n  - `2\u20133`: **Neutral**\n  - `3\u20135`: **Positive**\n- The new column `sentiment_category` is added to the DataFrame to store these labels for each review.\n\n---\n\n### **2. Group and aggregate review data**\n```python\nanalysis = (\n    df.groupby(['product_category', 'sentiment_category'])\n      .agg(\n          rating_count=('rating', 'count'),\n          product_id_nunique=('product_id', 'nunique')\n      )\n      .reset_index()\n)\n```\n- This groups the data by:\n  - The product category (e.g. Electronics, Home & Kitchen)\n  - The sentiment category (Negative, Neutral, Positive)\n- For each group, it computes:\n  - `rating_count`: the number of reviews in that sentiment\n  - `product_id_nunique`: how many unique products appeared in that group\n\n---\n\n### **3. Handle missing values**\n```python\nanalysis = analysis.fillna({\n    'rating_count': 0,\n    'product_id_nunique': 0\n})\n```\n- Fills any missing values that may have resulted from empty sentiment categories (for example, if no Neutral reviews exist for one category).\n\n---\n\n### **4. Calculate percentage of negative reviews**\n```python\ncategory_counts = df.groupby('product_category').size()\nnegative_counts = (\n    df[df['sentiment_category'] == 'Negative']\n    .groupby('product_category')\n    .size()\n)\nnegative_pct = (negative_counts / category_counts * 100).fillna(0)\n```\n- `category_counts`: total number of reviews per product category  \n- `negative_counts`: number of negative reviews per category  \n- `negative_pct`: percentage of negative reviews out of all reviews in that category, expressed as a percentage\n\n---\n\n### **5. Display results**\n```python\nprint(\"Review analysis by category and sentiment:\")\nprint(analysis)\nprint(\"\\nPercentage of negative reviews by category:\")\nprint(negative_pct.round(1))\n```\n- Prints two summaries:\n  1. **Table** of total review counts and number of products by sentiment and category.\n  2. **Percentage** of negative reviews in each product category (rounded to 1 decimal place).\n\n---\n\n### \u2705 **In short:**\nThis code classifies review ratings into sentiment categories, aggregates them by product category, and calculates how common negative reviews are\u2014providing both a detailed table and a quick percentage overview.",
+      "time": 1763433549.9076855
+    },
+    {
+      "time": 1763434106.4853237,
+      "sender": "bbadde8342f7464085496f469bd0134a",
+      "type": "msg",
+      "body": "Follow the instructions in the Markdown cell to generate code (3 notebook cells) to analyze the data.",
+      "raw_time": false,
+      "attachments": [
+        "25397c5d-6e48-4a9c-b56f-076a9d20d39d"
+      ],
+      "id": "4f81bb53-08ea-4bbd-b392-41187db1fea9"
+    },
+    {
+      "raw_time": false,
+      "mentions": [],
+      "body": "Here\u2019s the complete 3-step solution based on the Markdown instructions.  \nThese cells will extract review text, analyze them with OpenAI\u2019s **gpt\u20114.1\u2011mini**, and save a summary as a Markdown file.  \n\n---\n\n### \ud83d\udfe9 **Step\u202f1: Extract the Reviews in a List**\n```python\n# Step 1: Extract all customer reviews into a list\ncombined_reviews = df[\"review_text\"].tolist()\n\n# Optionally, inspect how many reviews were collected\nprint(f\"Extracted {len(combined_reviews)} reviews.\")\nprint(\"\\nExample review:\\n\", combined_reviews[0])\n```\n\n---\n\n### \ud83d\udfe9 **Step\u202f2: Summarize the Reviews with GPT**\n```python\n# Step 2: Use OpenAI\u2019s GPT-4.1-mini to summarize product and service issues\n\nimport os\nfrom dotenv import load_dotenv\nfrom openai import OpenAI\n\n# Load the OpenAI API key\nload_dotenv()\napi_key = os.getenv(\"OPENAI_API_KEY\")\n\nclient = OpenAI(api_key=api_key)\n\n# Define the analysis prompt\nprompt = f\"\"\"\nYou are analyzing customer reviews to identify product and service issues.\n\nBelow are customer reviews for a set of products. Please analyze them and provide:\n\n1. **Common Product Issues**: List the main problems customers reported about the product itself (quality, functionality, features, etc.)\n2. **Common Service Issues**: List the main problems customers reported about the service (shipping, customer support, packaging, etc.)\n3. **Frequency**: For each issue, estimate how often it appears (e.g., \"mentioned frequently\", \"occasional complaint\", \"rare issue\")\n\nFormat your response clearly with headers and bullet points.\n\nCUSTOMER REVIEWS:\n{combined_reviews}\n\"\"\"\n\n# Send the prompt to GPT\u20114.1\u2011mini\nresponse = client.chat.completions.create(\n    model=\"gpt-4.1-mini\",\n    messages=[\n        {\"role\": \"user\", \"content\": prompt}\n    ]\n)\n\n# Save the model output\nsummary = response.choices[0].message.content.strip()\n\n# Print the analysis summary\nprint(summary)\n```\n\n---\n\n### \ud83d\udfe9 **Step\u202f3: Save the Summary to a Markdown File**\n```python\n# Step 3: Save the review summary to a markdown file\n\noutput_file = \"customer_reviews.md\"\n\nwith open(output_file, \"w\", encoding=\"utf-8\") as f:\n    f.write(summary)\n\nprint(f\"Customer review summary saved to '{output_file}'.\")\n```\n\n---\n\n\u2705 **Workflow overview**\n1. **Step\u202f1:** Gathers all review text into a Python list.  \n2. **Step\u202f2:** Calls `gpt\u20114.1\u2011mini` to generate a structured analysis of product/service issues.  \n3. **Step\u202f3:** Prints the summary and saves it in a Markdown file (`customer_reviews.md`) for sharing or later use.",
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "type": "msg",
+      "id": "b177da5b-813b-44fe-8231-f5c6bf2a9f3a",
+      "time": 1763434106.9559495
+    }
+  ],
+  "users": {
+    "bbadde8342f7464085496f469bd0134a": {
+      "username": "bbadde8342f7464085496f469bd0134a",
+      "color": "var(--jp-collaborator-color4)",
+      "name": "Anonymous Autonoe",
+      "avatar_url": null,
+      "bot": false,
+      "mention_name": "Anonymous-Autonoe",
+      "display_name": "Anonymous Autonoe",
+      "initials": "AA"
+    },
+    "jupyter-ai-personas::jupyter_ai::JupyternautPersona": {
+      "name": "Jupyternaut",
+      "avatar_url": "/api/ai/static/jupyternaut.svg",
+      "display_name": "Jupyternaut",
+      "username": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "initials": null,
+      "color": null,
+      "bot": true
+    }
+  },
+  "attachments": {
+    "25397c5d-6e48-4a9c-b56f-076a9d20d39d": {
+      "type": "notebook",
+      "value": "L1 - Coding with Jupyter AI.ipynb",
+      "cells": [
+        {
+          "id": "78c0def3-e081-40c3-961a-2b6be4a18304",
+          "input_type": "markdown"
+        }
+      ]
+    },
+    "b2eeebd7-aded-485f-bbcd-0ce0136da4eb": {
+      "value": "L1 - Coding with Jupyter AI.ipynb",
+      "cells": [
+        {
+          "input_type": "code",
+          "id": "347efcf1-09d8-4bc8-a08f-7f246a39f2fb"
+        }
+      ],
+      "type": "notebook"
+    }
+  },
+  "metadata": {
+    "id": "21b35b64-5c31-4e89-a272-6791fbd02e5c"
+  }
+}

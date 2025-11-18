@@ -1,0 +1,215 @@
+{
+  "messages": [
+    {
+      "attachments": [
+        "a553a5d6-4d17-4938-aec2-a259a2553ab9"
+      ],
+      "type": "msg",
+      "time": 1763443555.7601743,
+      "id": "167db76d-74a3-4173-8940-dc0d1ecde2f9",
+      "sender": "c56dd21b72d84706aa33e57393d4f56a",
+      "body": "`openlibrary_api_docs.md` Write a code cell that uses Open Library's search endpoint to look up books based on a user's query and returns a response listing identified books, with these fields for each book: key, title, author_name, first_publish_year, isbn, cover_id, edition_count, language, subject. Use a variable called limit, set to 5, to specify the number of returned results. Print the results. Use the Open Library API documentation in the attached file.",
+      "raw_time": false
+    },
+    {
+      "time": 1763443556.1492956,
+      "mentions": [],
+      "body": "Here's a code cell that uses the Open Library Search API to look up books based on a user's query and print specific fields for each book:\n\n```python\nimport requests\n\n# User query\nquery = input(\"Enter a search query: \")\n\n# Limit of results\nlimit = 5\n\n# Define the API endpoint and parameters\nurl = \"https://openlibrary.org/search.json\"\nparams = {\n    \"q\": query,\n    \"limit\": limit,\n    \"fields\": \"key,title,author_name,first_publish_year,isbn,cover_i,edition_count,language,subject\"\n}\n\n# Send the request\nresponse = requests.get(url, params=params)\n\n# Parse the JSON response\ndata = response.json()\n\n# Display results\ndocs = data.get(\"docs\", [])\nif not docs:\n    print(\"No results found.\")\nelse:\n    for i, book in enumerate(docs, 1):\n        print(f\"Book {i}:\")\n        print(f\"  Key: {book.get('key')}\")\n        print(f\"  Title: {book.get('title', 'Unknown Title')}\")\n        print(f\"  Author(s): {', '.join(book.get('author_name', ['Unknown Author']))}\")\n        print(f\"  First Published: {book.get('first_publish_year', 'N/A')}\")\n        print(f\"  ISBN(s): {', '.join(book.get('isbn', [])[:3]) if book.get('isbn') else 'N/A'}\")\n        print(f\"  Cover ID: {book.get('cover_i', 'N/A')}\")\n        print(f\"  Edition Count: {book.get('edition_count', 'N/A')}\")\n        print(f\"  Language(s): {', '.join(book.get('language', [])) if book.get('language') else 'N/A'}\")\n        print(f\"  Subject(s): {', '.join(book.get('subject', [])[:5]) if book.get('subject') else 'N/A'}\")\n        print(\"-\" * 80)\n```\n\n### What it does\n- Prompts the user for a search query.  \n- Sends a `GET` request to `https://openlibrary.org/search.json`.  \n- Requests up to 5 results (`limit = 5`) with specified fields.  \n- Prints the key details for each returned book clearly formatted.",
+      "type": "msg",
+      "raw_time": false,
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "id": "897efaee-78d0-47a2-8f53-35a76790ad2c"
+    },
+    {
+      "body": "Wrap the code above in a function search_books, with good docstring.\n\nInput arguments: query and limit (with default value of 10)\nOutput: JSON string with:\nnum_found: total results\nbooks: list of dicts with title, authors, first_publish_year, key, edition_count",
+      "sender": "c56dd21b72d84706aa33e57393d4f56a",
+      "time": 1763443749.167369,
+      "raw_time": false,
+      "id": "ed77e93c-02dd-48ad-93d5-ac227a3cd630",
+      "type": "msg"
+    },
+    {
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "body": "Here\u2019s your updated version wrapped in a function `search_books`, with a detailed docstring and formatted JSON output as specified:\n\n```python\nimport requests\nimport json\n\ndef search_books(query: str, limit: int = 10) -> str:\n    \"\"\"\n    Search for books using the Open Library Search API.\n\n    Parameters\n    ----------\n    query : str\n        The search term to look up books (e.g., title, author, subject).\n    limit : int, optional\n        The maximum number of search results to return. Default is 10.\n\n    Returns\n    -------\n    str\n        A JSON-formatted string containing:\n        - num_found: Total number of results in Open Library\n        - books: A list of dictionaries, each with the following fields:\n            * title: Book title\n            * authors: List of author names\n            * first_publish_year: Year the book was first published\n            * key: Open Library unique identifier\n            * edition_count: Number of editions available\n    \"\"\"\n    \n    url = \"https://openlibrary.org/search.json\"\n    params = {\n        \"q\": query,\n        \"limit\": limit,\n        \"fields\": \"key,title,author_name,first_publish_year,edition_count\"\n    }\n\n    response = requests.get(url, params=params)\n    response.raise_for_status()  # raise an error for bad responses\n\n    data = response.json()\n\n    # Build structured response\n    books = []\n    for book in data.get(\"docs\", []):\n        books.append({\n            \"title\": book.get(\"title\", \"Unknown Title\"),\n            \"authors\": book.get(\"author_name\", [\"Unknown Author\"]),\n            \"first_publish_year\": book.get(\"first_publish_year\", None),\n            \"key\": book.get(\"key\"),\n            \"edition_count\": book.get(\"edition_count\", 0)\n        })\n    \n    result = {\n        \"num_found\": data.get(\"num_found\", 0),\n        \"books\": books\n    }\n\n    return json.dumps(result, indent=4)\n\n# Example usage:\n# print(search_books(\"Pride and Prejudice\", limit=5))\n```  \n\n### How it works:\n- Calls the **Open Library Search API** to retrieve up to `limit` results for a `query`.\n- Extracts the relevant fields (title, authors, first publish year, key, edition count).\n- Returns the data as a JSON-formatted string, with indentation for readability.",
+      "id": "9688480d-f9ac-446d-a42a-96e49ea3c160",
+      "time": 1763443749.2067335,
+      "mentions": [],
+      "raw_time": false,
+      "type": "msg"
+    },
+    {
+      "type": "msg",
+      "sender": "c56dd21b72d84706aa33e57393d4f56a",
+      "attachments": [
+        "fcfdfe0a-876f-4509-a41e-c276f451aec6"
+      ],
+      "id": "606b8b6e-42b6-4756-a125-31861b940a6f",
+      "raw_time": false,
+      "body": "Use this aisuite example to create a simple chat handler function chat_with_tools:\n\ninput: user_message\noutput: response.choices[0].message.content",
+      "time": 1763444061.105676
+    },
+    {
+      "body": "Here\u2019s how you can define a simple `chat_with_tools` function using the `aisuite` client, following the example structure you provided:  \n\n```python\nimport aisuite as ai\n\n# Initialize the AISuite client\nclient = ai.Client()\n\ndef chat_with_tools(user_message: str) -> str:\n    \"\"\"\n    Handle a chat message using AISuite with automatic tool execution.\n\n    Parameters\n    ----------\n    user_message : str\n        The user's input message or query.\n\n    Returns\n    -------\n    str\n        The assistant's text response content.\n    \"\"\"\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": user_message\n        }\n    ]\n\n    # Run a chat completion call with automatic tool use\n    response = client.chat.completions.create(\n        model=\"openai:gpt-4.1-mini\",\n        messages=messages,\n        tools=[search_books],\n        max_turns=3   # Maximum number of back-and-forth tool calls\n    )\n\n    # Return assistant\u2019s message content\n    return response.choices[0].message.content\n\n# Example usage:\n# reply = chat_with_tools(\"Find books about artificial intelligence\")\n# print(reply)\n```\n\n### Explanation:\n- The function receives a `user_message` string.  \n- It constructs a list of messages with the user input.  \n- The AISuite `client.chat.completions.create()` method runs the chat with access to the `search_books` tool.  \n- It can call the `search_books` tool automatically during the conversation (`max_turns=3` means up to three reasoning/tool use rounds).  \n- The function returns the assistant\u2019s final text reply.",
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "type": "msg",
+      "mentions": [],
+      "time": 1763444066.4559722,
+      "raw_time": false,
+      "id": "adb984a8-2abf-4e77-87d8-0d1552fca551"
+    },
+    {
+      "type": "msg",
+      "id": "dd2edd30-eba1-47ef-8bcb-d4cd53fbb1c4",
+      "body": "prompt used: modify the search_books function to add a printing statement showing when it is called with basic status messages.",
+      "time": 1763444309.2939093,
+      "attachments": [
+        "3d55eb4a-8537-4a28-b002-fb4ddbc2c20b"
+      ],
+      "raw_time": false,
+      "sender": "c56dd21b72d84706aa33e57393d4f56a"
+    },
+    {
+      "time": 1763444314.5883176,
+      "type": "msg",
+      "body": "Here\u2019s a modified version of your `search_books` function that includes simple print statements to show when it\u2019s being called and when results are returned. This is useful for debugging and demonstration purposes:  \n\n```python\nimport requests\nimport json\n\ndef search_books(query: str, limit: int = 10) -> str:\n    \"\"\"\n    Search for books using the Open Library Search API, with status prints.\n\n    Parameters\n    ----------\n    query : str\n        The search term to look up books (e.g., title, author, subject).\n    limit : int, optional\n        The maximum number of search results to return. Default is 10.\n\n    Returns\n    -------\n    str\n        A JSON-formatted string containing:\n        - num_found: Total number of results in Open Library\n        - books: A list of dictionaries, each with the following fields:\n            * title: Book title\n            * authors: List of author names\n            * first_publish_year: Year the book was first published\n            * key: Open Library unique identifier\n            * edition_count: Number of editions available\n    \"\"\"\n    \n    print(f\"\ud83d\udd0d Calling search_books() with query='{query}' and limit={limit}...\")\n    \n    url = \"https://openlibrary.org/search.json\"\n    params = {\n        \"q\": query,\n        \"limit\": limit,\n        \"fields\": \"key,title,author_name,first_publish_year,edition_count\"\n    }\n\n    try:\n        response = requests.get(url, params=params)\n        response.raise_for_status()\n        print(\"\u2705 Request successful. Processing results...\")\n    except requests.exceptions.RequestException as e:\n        print(f\"\u274c Error during API request: {e}\")\n        raise\n\n    data = response.json()\n\n    books = []\n    for book in data.get(\"docs\", []):\n        books.append({\n            \"title\": book.get(\"title\", \"Unknown Title\"),\n            \"authors\": book.get(\"author_name\", [\"Unknown Author\"]),\n            \"first_publish_year\": book.get(\"first_publish_year\", None),\n            \"key\": book.get(\"key\"),\n            \"edition_count\": book.get(\"edition_count\", 0)\n        })\n    \n    result = {\n        \"num_found\": data.get(\"num_found\", 0),\n        \"books\": books\n    }\n\n    print(f\"\ud83d\udcda Found {len(books)} book(s) (of {data.get('num_found', 0)} total). Returning JSON result.\\n\")\n    return json.dumps(result, indent=4)\n\n# Example usage:\n# print(search_books(\"Machine Learning\", limit=5))\n```\n\n### What\u2019s changed:\n\u2705 Added clear console messages to trace:\n- When the function is called  \n- When the request succeeds or fails  \n- How many results are found  \n\nYou can now easily watch these messages in your notebook or terminal to confirm that the function is working and track its progress.",
+      "id": "af596425-6882-4c4c-a00a-8cbf733b577e",
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "mentions": [],
+      "raw_time": false
+    },
+    {
+      "sender": "c56dd21b72d84706aa33e57393d4f56a",
+      "attachments": [
+        "a553a5d6-4d17-4938-aec2-a259a2553ab9"
+      ],
+      "raw_time": false,
+      "time": 1763445335.1749675,
+      "type": "msg",
+      "body": "`openlibrary_api_docs.md` Write a code cell that uses Open Library's works endpoint to retrieve information about a book, based on the work's key that has this format: \"/works/{work_id}\". The result should include: title, description, subjects (limit to 10), first_sentence, covers (limit to 3). Print the returned results. Use the documentation for Open Library's API provided above.",
+      "id": "ad151d8c-b956-4bba-996d-e55a3b437a81"
+    },
+    {
+      "mentions": [],
+      "id": "fd41c915-61b0-42ee-a59b-25c9a1698fcf",
+      "type": "msg",
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "raw_time": false,
+      "body": "Here\u2019s a Python code cell that retrieves and prints the requested information from the **Open Library Works API**, using the format `/works/{work_id}`:  \n\n```python\nimport requests\n\ndef get_work_details(work_key: str):\n    \"\"\"\n    Retrieve information about a work from Open Library's Works API.\n\n    Parameters\n    ----------\n    work_key : str\n        The Open Library work key (e.g., \"/works/OL14933374W\")\n\n    Returns\n    -------\n    dict\n        A dictionary containing title, description, subjects (max 10),\n        first_sentence, and covers (max 3).\n    \"\"\"\n    # Ensure the key starts with '/works/'\n    if not work_key.startswith(\"/works/\"):\n        raise ValueError(\"Invalid work key format. Must start with '/works/'\")\n\n    # Construct full request URL\n    url = f\"https://openlibrary.org{work_key}.json\"\n    print(f\"\ud83d\udcd8 Fetching data from: {url}\")\n\n    response = requests.get(url)\n    response.raise_for_status()\n    data = response.json()\n\n    # Extract relevant fields\n    result = {\n        \"title\": data.get(\"title\", \"Unknown Title\"),\n        \"description\": (\n            data[\"description\"][\"value\"]\n            if isinstance(data.get(\"description\"), dict)\n            else data.get(\"description\", \"No description available.\")\n        ),\n        \"subjects\": data.get(\"subjects\", [])[:10],\n        \"first_sentence\": (\n            data[\"first_sentence\"][\"value\"]\n            if isinstance(data.get(\"first_sentence\"), dict)\n            else data.get(\"first_sentence\", None)\n        ),\n        \"covers\": data.get(\"covers\", [])[:3],\n    }\n\n    # Print nicely formatted results\n    print(\"\\n--- Work Information ---\")\n    print(f\"Title: {result['title']}\")\n    print(f\"Description: {result['description']}\")\n    print(f\"Subjects (up to 10): {result['subjects']}\")\n    print(f\"First Sentence: {result['first_sentence']}\")\n    print(f\"Cover IDs (up to 3): {result['covers']}\")\n    \n    return result\n\n# Example usage:\n# Example work key for \"1984\" by George Orwell \u2192 \"/works/OL14933374W\"\nget_work_details(\"/works/OL14933374W\")\n```\n\n### \u2705 What this code does:\n- Builds the full Works API request URL.  \n- Retrieves JSON data from the Open Library endpoint.  \n- Extracts `title`, `description`, `subjects` (up to 10), `first_sentence`, and `covers` (up to 3).  \n- Prints a clean summary to the console.  \n\nYou can replace `\"/works/OL14933374W\"` with any other valid work key to fetch different books.",
+      "time": 1763445344.190755
+    },
+    {
+      "id": "c1345755-0c5c-40e1-af15-9d13d5a0c82f",
+      "time": 1763445662.987221,
+      "type": "msg",
+      "sender": "c56dd21b72d84706aa33e57393d4f56a",
+      "raw_time": false,
+      "body": "Wrap the code above in a function get_book_details:\n\nFunction argument: work_key in this format: /works/{work_id}\nOutput: JSON string with: title, description, subjects (limit to 10), first_sentence, covers (limit to 3)\nWrite good docstring"
+    },
+    {
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "mentions": [],
+      "raw_time": false,
+      "id": "0b725b76-4e3a-4a80-8b89-73cb5307edbc",
+      "type": "msg",
+      "body": "Here\u2019s the requested version of the code wrapped into a function named `get_book_details`, returning a **JSON string** with the specified fields and a well-structured docstring:  \n\n```python\nimport requests\nimport json\n\ndef get_book_details(work_key: str) -> str:\n    \"\"\"\n    Retrieve detailed information about a book from the Open Library Works API.\n\n    This function queries the Open Library Works endpoint using a given work key \n    (in the format \"/works/{work_id}\") and returns a JSON string containing \n    selected metadata about the book.\n\n    Parameters\n    ----------\n    work_key : str\n        The Open Library work key (e.g., \"/works/OL14933374W\").\n\n    Returns\n    -------\n    str\n        A JSON-formatted string containing:\n            - title : str\n                The title of the book.\n            - description : str\n                A textual description of the work. If not available, a fallback \n                message is provided.\n            - subjects : list[str]\n                A list of up to 10 subjects or themes associated with the work.\n            - first_sentence : str or None\n                The first sentence of the book, if provided by Open Library.\n            - covers : list[int]\n                A list of up to 3 cover IDs representing available book covers.\n    \n    Raises\n    ------\n    ValueError\n        If `work_key` is not in the correct format (must start with \"/works/\").\n    requests.exceptions.RequestException\n        If an error occurs while fetching data from the Open Library API.\n\n    Example\n    -------\n    >>> result_json = get_book_details(\"/works/OL14933374W\")\n    >>> print(result_json)\n    {\n        \"title\": \"1984\",\n        \"description\": \"A dystopian social science fiction novel...\",\n        \"subjects\": [\"Dystopian fiction\", \"Totalitarianism\", ...],\n        \"first_sentence\": \"It was a bright cold day in April, and the clocks were striking thirteen.\",\n        \"covers\": [7222246, 34587, 912839]\n    }\n    \"\"\"\n    # Validate format\n    if not work_key.startswith(\"/works/\"):\n        raise ValueError(\"Invalid work key format. Must start with '/works/'.\")\n\n    url = f\"https://openlibrary.org{work_key}.json\"\n    print(f\"\ud83d\udcd8 Fetching data from: {url}\")\n\n    response = requests.get(url)\n    response.raise_for_status()\n    data = response.json()\n\n    result = {\n        \"title\": data.get(\"title\", \"Unknown Title\"),\n        \"description\": (\n            data[\"description\"][\"value\"]\n            if isinstance(data.get(\"description\"), dict)\n            else data.get(\"description\", \"No description available.\")\n        ),\n        \"subjects\": data.get(\"subjects\", [])[:10],\n        \"first_sentence\": (\n            data[\"first_sentence\"][\"value\"]\n            if isinstance(data.get(\"first_sentence\"), dict)\n            else data.get(\"first_sentence\", None)\n        ),\n        \"covers\": data.get(\"covers\", [])[:3],\n    }\n\n    return json.dumps(result, indent=4)\n\n# Example usage:\n# print(get_book_details(\"/works/OL14933374W\"))\n```\n\n### \u2705 Key features:\n- Follows Open Library Works API specifications.  \n- Returns a clean **JSON string**, ideal for machine consumption or logging.  \n- Includes descriptive type hints and error handling.  \n- Limited subjects and covers as specified.  \n\nWould you like me to modify it so it also saves the JSON to a file (e.g., `book_details.json`)?",
+      "time": 1763445671.4388359
+    },
+    {
+      "time": 1763446079.6909907,
+      "body": "Update the chat_with_tools function to include the second tool as follows:\n\nresponse = client.chat.completions.create(\n model=\"openai:gpt-4.1-mini\",\n messages=messages,\n tools=[search_books, get_book_details],\n max_turns=3  # Maximum number of back-and-forth tool calls\n)",
+      "id": "628e9c6f-f76c-4698-b354-31b814ecabe0",
+      "raw_time": false,
+      "type": "msg",
+      "sender": "c56dd21b72d84706aa33e57393d4f56a"
+    },
+    {
+      "id": "e2ddbd6b-3ec3-4748-b663-7bac3be190e2",
+      "mentions": [],
+      "time": 1763446084.2581348,
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "type": "msg",
+      "body": "Here\u2019s how you can update the `chat_with_tools` function to include both tools \u2014 `search_books` and `get_book_details` \u2014 and add a `max_turns` parameter for multiple tool-based interactions:\n\n```python\nfrom openai import OpenAI\n\n# Suppose you have already defined your tools:\n# search_books and get_book_details\n\nclient = OpenAI()\n\ndef chat_with_tools(messages):\n    \"\"\"\n    Create a chat completion that can use multiple tool calls\n    such as book searching and retrieving detailed book data.\n\n    Parameters\n    ----------\n    messages : list[dict]\n        A list of message objects forming the chat history.\n        Each message should follow the OpenAI Chat API format.\n\n    Returns\n    -------\n    openai.types.ChatCompletion\n        The model's response, which may include tool calls\n        or user-facing natural language output.\n    \"\"\"\n    response = client.chat.completions.create(\n        model=\"openai:gpt-4.1-mini\",\n        messages=messages,\n        tools=[search_books, get_book_details],  # Include both tools here\n        max_turns=3  # Limit the number of back-and-forth tool invocations\n    )\n    return response\n\n# Example usage:\n# messages = [{\"role\": \"user\", \"content\": \"Find books about machine learning and show details of one.\"}]\n# response = chat_with_tools(messages)\n# print(response)\n```\n\n### \u2705 Explanation:\n\n- **`tools=[search_books, get_book_details]`** \u2014 Makes both of your defined tools available for the model to call.\n- **`max_turns=3`** \u2014 Restricts the number of consecutive tool-use cycles to prevent runaway loops.\n- **`model=\"openai:gpt-4.1-mini\"`** \u2014 A lightweight GPT-4 variant optimized for tool-assisted workflows.\n\nWould you like me to show how to define the `search_books` tool interface to match `get_book_details`?",
+      "raw_time": false
+    },
+    {
+      "attachments": [
+        "7b0a15df-83c6-4fda-9dab-f152ef109fff"
+      ],
+      "id": "f713dbb9-43c6-44f3-8045-0e8d9161f38e",
+      "type": "msg",
+      "time": 1763446149.4419496,
+      "raw_time": false,
+      "body": "Update the chat_with_tools function to include the second tool as follows:\n\nresponse = client.chat.completions.create(\n model=\"openai:gpt-4.1-mini\",\n messages=messages,\n tools=[search_books, get_book_details],\n max_turns=3  # Maximum number of back-and-forth tool calls\n)",
+      "sender": "c56dd21b72d84706aa33e57393d4f56a"
+    },
+    {
+      "body": "Here\u2019s the **updated `chat_with_tools` function** including both tools \u2014 `search_books` and `get_book_details` \u2014 exactly as requested:\n\n```python\nimport aisuite as ai\n\n# Initialize the AISuite client\nclient = ai.Client()\n\ndef chat_with_tools(user_message: str) -> str:\n    \"\"\"\n    Handle a chat message using AISuite with automatic tool execution.\n\n    This chat handler allows the model to use multiple tools, specifically:\n      - search_books: to find books using Open Library Search API\n      - get_book_details: to retrieve detailed information about a selected book\n\n    Parameters\n    ----------\n    user_message : str\n        The user's input message or query.\n\n    Returns\n    -------\n    str\n        The assistant's text response content.\n    \"\"\"\n    # Format chat message input\n    messages = [\n        {\n            \"role\": \"user\",\n            \"content\": user_message\n        }\n    ]\n\n    # Run a chat completion call with automatic tool use\n    response = client.chat.completions.create(\n        model=\"openai:gpt-4.1-mini\",\n        messages=messages,\n        tools=[search_books, get_book_details],  # Include both tools\n        max_turns=3  # Maximum number of back-and-forth tool calls\n    )\n\n    # Return the assistant\u2019s final message content\n    return response.choices[0].message.content\n\n\n# Example usage:\n# reply = chat_with_tools(\"Find books on linear algebra and show me details for the top one.\")\n# print(reply)\n```\n\n### \u2705 Highlights\n- Integrated both tools: `search_books` and `get_book_details`\n- Maintains compatibility with AISuite\u2019s structure\n- Includes documentation for clarity\n- Supports up to three back-and-forth tool execution steps in a single exchange\n\nWould you like to add an example workflow (e.g., a user query like \u201cfind books about AI and explain one of them\u201d)?",
+      "type": "msg",
+      "time": 1763446154.6232767,
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "raw_time": false,
+      "mentions": [],
+      "id": "0947c0e9-0767-45eb-a718-85feba4710a7"
+    }
+  ],
+  "users": {
+    "jupyter-ai-personas::jupyter_ai::JupyternautPersona": {
+      "color": null,
+      "avatar_url": "/api/ai/static/jupyternaut.svg",
+      "bot": true,
+      "username": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "name": "Jupyternaut",
+      "display_name": "Jupyternaut",
+      "initials": null
+    },
+    "c56dd21b72d84706aa33e57393d4f56a": {
+      "username": "c56dd21b72d84706aa33e57393d4f56a",
+      "name": "Anonymous Ananke",
+      "avatar_url": null,
+      "mention_name": "Anonymous-Ananke",
+      "display_name": "Anonymous Ananke",
+      "bot": false,
+      "color": "var(--jp-collaborator-color4)",
+      "initials": "AA"
+    }
+  },
+  "attachments": {
+    "7b0a15df-83c6-4fda-9dab-f152ef109fff": {
+      "type": "notebook",
+      "value": "L2 - Book Research Assistant.ipynb",
+      "cells": [
+        {
+          "input_type": "code",
+          "id": "43cb4fd8-ae94-4515-bd5b-cc1902dcfaa3"
+        }
+      ]
+    },
+    "fcfdfe0a-876f-4509-a41e-c276f451aec6": {
+      "type": "notebook",
+      "value": "L2 - Book Research Assistant.ipynb",
+      "cells": [
+        {
+          "input_type": "raw",
+          "id": "d25fbda2-279e-4ada-ae86-528e70566c0e"
+        }
+      ]
+    },
+    "3d55eb4a-8537-4a28-b002-fb4ddbc2c20b": {
+      "cells": [
+        {
+          "id": "29c27450-81c7-4c30-ba33-d4106e9ed5aa",
+          "input_type": "code"
+        }
+      ],
+      "type": "notebook",
+      "value": "L2 - Book Research Assistant.ipynb"
+    },
+    "a553a5d6-4d17-4938-aec2-a259a2553ab9": {
+      "type": "file",
+      "value": "openlibrary_api_docs.md"
+    }
+  },
+  "metadata": {
+    "id": "3d84fd8f-336b-4791-99f3-1314138c728e"
+  }
+}
