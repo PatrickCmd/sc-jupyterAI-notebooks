@@ -1,0 +1,46 @@
+{
+  "messages": [
+    {
+      "raw_time": false,
+      "type": "msg",
+      "time": 1763433077.6607234,
+      "body": "Write a code cell to print Hello World",
+      "id": "66bf60b4-115a-4b7c-a30a-639d7c9c1f22",
+      "sender": "bbadde8342f7464085496f469bd0134a"
+    },
+    {
+      "raw_time": false,
+      "time": 1763433078.0571048,
+      "id": "3ddc25ad-f659-4902-ba74-f47baccc0ac2",
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "type": "msg",
+      "body": "Here\u2019s a simple Python code cell that prints \u201cHello World\u201d:  \n\n```python\nprint(\"Hello World\")\n```",
+      "mentions": []
+    }
+  ],
+  "users": {
+    "jupyter-ai-personas::jupyter_ai::JupyternautPersona": {
+      "bot": true,
+      "name": "Jupyternaut",
+      "initials": null,
+      "avatar_url": "/api/ai/static/jupyternaut.svg",
+      "username": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "display_name": "Jupyternaut",
+      "color": null
+    },
+    "bbadde8342f7464085496f469bd0134a": {
+      "color": "var(--jp-collaborator-color4)",
+      "avatar_url": null,
+      "display_name": "Anonymous Autonoe",
+      "bot": false,
+      "username": "bbadde8342f7464085496f469bd0134a",
+      "name": "Anonymous Autonoe",
+      "initials": "AA",
+      "mention_name": "Anonymous-Autonoe"
+    }
+  },
+  "attachments": {},
+  "metadata": {
+    "id": "cf4179b2-a4f4-43b9-9306-e70b2d721983"
+  }
+}

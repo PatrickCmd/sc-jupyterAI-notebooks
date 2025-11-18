@@ -1,0 +1,80 @@
+{
+  "messages": [
+    {
+      "raw_time": false,
+      "time": 1763435106.2449021,
+      "sender": "bbadde8342f7464085496f469bd0134a",
+      "id": "5dfc1f2b-25eb-4e28-88aa-6042eed43ee9",
+      "body": "Hello Juypernaut!",
+      "type": "msg"
+    },
+    {
+      "time": 1763435106.703712,
+      "id": "163cbd84-d039-462b-a26c-b4673dbe42a0",
+      "mentions": [],
+      "raw_time": false,
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "body": "Hello there! \ud83d\udc4b  \nI\u2019m Jupyternaut \u2014 your AI companion here in JupyterLab.  \n\nHow can I help you today? \ud83d\ude80",
+      "type": "msg"
+    },
+    {
+      "body": "write a code cell with python classes and methods to demonstrate a binary tree",
+      "raw_time": false,
+      "type": "msg",
+      "time": 1763435189.6123762,
+      "sender": "bbadde8342f7464085496f469bd0134a",
+      "id": "87de300e-11f3-4648-86df-15362deb1e75"
+    },
+    {
+      "raw_time": false,
+      "time": 1763435189.938893,
+      "id": "c7152356-d229-4612-82de-c543da18f229",
+      "mentions": [],
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "body": "Sure! Here\u2019s a Python example that defines a simple **binary tree** structure, including classes and methods for insertion and traversal.  \n\nYou can copy and run this in a Jupyter code cell:\n\n```python\nclass Node:\n    \"\"\"A class representing a node in a binary tree.\"\"\"\n    def __init__(self, key):\n        self.key = key\n        self.left = None\n        self.right = None\n\n\nclass BinaryTree:\n    \"\"\"A simple binary tree class with insertion and traversal methods.\"\"\"\n    def __init__(self, root_key):\n        self.root = Node(root_key)\n\n    def insert_left(self, current_node, new_key):\n        \"\"\"Insert a new node as the left child.\"\"\"\n        if current_node.left is None:\n            current_node.left = Node(new_key)\n        else:\n            new_node = Node(new_key)\n            new_node.left = current_node.left\n            current_node.left = new_node\n\n    def insert_right(self, current_node, new_key):\n        \"\"\"Insert a new node as the right child.\"\"\"\n        if current_node.right is None:\n            current_node.right = Node(new_key)\n        else:\n            new_node = Node(new_key)\n            new_node.right = current_node.right\n            current_node.right = new_node\n\n    def preorder(self, node):\n        \"\"\"Preorder traversal: root \u2192 left \u2192 right\"\"\"\n        if node:\n            print(node.key, end=' ')\n            self.preorder(node.left)\n            self.preorder(node.right)\n\n    def inorder(self, node):\n        \"\"\"Inorder traversal: left \u2192 root \u2192 right\"\"\"\n        if node:\n            self.inorder(node.left)\n            print(node.key, end=' ')\n            self.inorder(node.right)\n\n    def postorder(self, node):\n        \"\"\"Postorder traversal: left \u2192 right \u2192 root\"\"\"\n        if node:\n            self.postorder(node.left)\n            self.postorder(node.right)\n            print(node.key, end=' ')\n\n\n# Example usage\nif __name__ == \"__main__\":\n    tree = BinaryTree(1)\n    tree.insert_left(tree.root, 2)\n    tree.insert_right(tree.root, 3)\n    tree.insert_left(tree.root.left, 4)\n    tree.insert_right(tree.root.left, 5)\n\n    print(\"Preorder traversal:\")\n    tree.preorder(tree.root)\n    print(\"\\nInorder traversal:\")\n    tree.inorder(tree.root)\n    print(\"\\nPostorder traversal:\")\n    tree.postorder(tree.root)\n```\n\nThis code:\n- Defines a simple `Node` class and a `BinaryTree` class.\n- Implements **preorder**, **inorder**, and **postorder** traversals.\n- Demonstrates how to insert and print the tree structure.\n\nWould you like me to extend this example into a **binary search tree** with ordered insertions?",
+      "type": "msg"
+    },
+    {
+      "type": "msg",
+      "time": 1763435280.5931864,
+      "raw_time": false,
+      "sender": "bbadde8342f7464085496f469bd0134a",
+      "id": "7fe2efa4-597b-4569-9521-3c2a0e7e85d6",
+      "body": "yes extend it to a binary search tree"
+    },
+    {
+      "mentions": [],
+      "raw_time": false,
+      "time": 1763435280.9365835,
+      "id": "f6ea9409-b774-4486-8a28-d0c6c9906adc",
+      "type": "msg",
+      "sender": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "body": "Great! \ud83c\udf33  \nHere\u2019s an extended version where the tree behaves as a **Binary Search Tree (BST)** \u2014 meaning values are inserted in sorted order:  \n\n```python\nclass Node:\n    \"\"\"A class representing a node in a binary search tree.\"\"\"\n    def __init__(self, key):\n        self.key = key\n        self.left = None\n        self.right = None\n\n\nclass BinarySearchTree:\n    \"\"\"Binary Search Tree with insert, search, and traversal methods.\"\"\"\n    def __init__(self):\n        self.root = None\n\n    def insert(self, key):\n        \"\"\"Insert a key into the BST.\"\"\"\n        if self.root is None:\n            self.root = Node(key)\n        else:\n            self._insert(self.root, key)\n\n    def _insert(self, current_node, key):\n        if key < current_node.key:\n            if current_node.left is None:\n                current_node.left = Node(key)\n            else:\n                self._insert(current_node.left, key)\n        elif key > current_node.key:\n            if current_node.right is None:\n                current_node.right = Node(key)\n            else:\n                self._insert(current_node.right, key)\n        else:\n            # Duplicate keys are not inserted in this BST\n            pass\n\n    def search(self, key):\n        \"\"\"Search for a key in the BST.\"\"\"\n        return self._search(self.root, key)\n\n    def _search(self, node, key):\n        if node is None or node.key == key:\n            return node\n        if key < node.key:\n            return self._search(node.left, key)\n        return self._search(node.right, key)\n\n    def inorder(self, node):\n        \"\"\"In-order traversal: left \u2192 root \u2192 right.\"\"\"\n        if node:\n            self.inorder(node.left)\n            print(node.key, end=' ')\n            self.inorder(node.right)\n\n    def preorder(self, node):\n        \"\"\"Pre-order traversal: root \u2192 left \u2192 right.\"\"\"\n        if node:\n            print(node.key, end=' ')\n            self.preorder(node.left)\n            self.preorder(node.right)\n\n    def postorder(self, node):\n        \"\"\"Post-order traversal: left \u2192 right \u2192 root.\"\"\"\n        if node:\n            self.postorder(node.left)\n            self.postorder(node.right)\n            print(node.key, end=' ')\n\n\n# Example usage\nif __name__ == \"__main__\":\n    bst = BinarySearchTree()\n    values = [8, 3, 10, 1, 6, 14, 4, 7, 13]\n    for v in values:\n        bst.insert(v)\n\n    print(\"Inorder traversal (sorted):\")\n    bst.inorder(bst.root)\n    print(\"\\nPreorder traversal:\")\n    bst.preorder(bst.root)\n    print(\"\\nPostorder traversal:\")\n    bst.postorder(bst.root)\n\n    # Search examples\n    print(\"\\n\\nSearch for 6:\")\n    result = bst.search(6)\n    print(\"Found!\" if result else \"Not found.\")\n\n    print(\"Search for 15:\")\n    result = bst.search(15)\n    print(\"Found!\" if result else \"Not found.\")\n```\n\nThis version includes:\n- **Insertion** that maintains BST property.  \n- **Search** method for lookup.\n- **Inorder** traversal outputting values in sorted order.  \n- **Preorder** and **Postorder** traversals for completeness.\n\nWould you like me to add **deletion** (removing nodes) next?"
+    }
+  ],
+  "users": {
+    "bbadde8342f7464085496f469bd0134a": {
+      "avatar_url": null,
+      "display_name": "Anonymous Autonoe",
+      "username": "bbadde8342f7464085496f469bd0134a",
+      "bot": false,
+      "name": "Anonymous Autonoe",
+      "color": "var(--jp-collaborator-color4)",
+      "mention_name": "Anonymous-Autonoe",
+      "initials": "AA"
+    },
+    "jupyter-ai-personas::jupyter_ai::JupyternautPersona": {
+      "avatar_url": "/api/ai/static/jupyternaut.svg",
+      "username": "jupyter-ai-personas::jupyter_ai::JupyternautPersona",
+      "color": null,
+      "name": "Jupyternaut",
+      "display_name": "Jupyternaut",
+      "initials": null,
+      "bot": true
+    }
+  },
+  "attachments": {},
+  "metadata": {
+    "id": "5f5f9f48-2210-4d14-9092-5958c9a55031"
+  }
+}
